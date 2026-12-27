@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-firewall"
+version = "0.1.0"
+description = "Offline prompt-injection, Unicode smuggling, and jailbreak static analyzer with SARIF/JSON output for LLM pipelines and CI."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Subrat Sahu", email = "subratsahu195@gmail.com"}]
+dependencies = []
+
+[project.scripts]
+prompt-firewall = "prompt_firewall.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
