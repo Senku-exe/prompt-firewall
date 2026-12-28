@@ -1,0 +1,21 @@
+name: "prompt-firewall"
+description: "Offline prompt-injection, Unicode smuggling, and jailbreak static analyzer with SARIF/JSON output for LLM pipelines and CI."
+author: "Senku.exe"
+
+inputs:
+  args:
+    description: "CLI arguments passed to prompt-firewall"
+    required: false
+    default: "--help"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install and run prompt-firewall
+      shell: bash
+      env:
+        TOOL_ARGS: ${{ inputs.args }}
+      run: |
+        python -m pip install --quiet "${{ github.action_path }}"
+        # shellcheck disable=SC2086
+        prompt-firewall $TOOL_ARGS
